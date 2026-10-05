@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Календарь задач</string>
+
+    <!-- Этап 1: заглушки -->
+    <string name="screen_title">Мои задачи</string>
+    <string name="task_1">Купить продукты</string>
+    <string name="task_2">Сделать лабораторную работу</string>
+    <string name="task_3">Позвонить маме</string>
+    <string name="task_4">Сходить в спортзал</string>
+    <string name="task_5">Прочитать главу книги</string>
+
+    <!-- Этап 2: список и переходы -->
+    <string name="add_task">Добавить задачу</string>
+    <string name="task_number">Задача №%1$d</string>
+    <string name="add_task_stub">Здесь будет форма добавления задачи</string>
+</resources>
