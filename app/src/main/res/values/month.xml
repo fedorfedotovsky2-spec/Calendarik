@@ -1,0 +1,11 @@
+<resources>
+    <string name="previous_month">Предыдущий месяц</string>
+    <string name="next_month">Следующий месяц</string>
+    <string name="today">Сегодня</string>
+    <string name="free_day">На этот день задач нет</string>
+    <string name="day_progress">Готово %1$d из %2$d</string>
+    <string name="day_with_tasks">%1$s, есть задачи</string>
+    <string-array name="week">
+        <item>Пн</item><item>Вт</item><item>Ср</item><item>Чт</item><item>Пт</item><item>Сб</item><item>Вс</item>
+    </string-array>
+</resources>

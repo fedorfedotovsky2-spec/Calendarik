@@ -1,6 +1,9 @@
 package ru.university.taskcalendar
 
 import android.content.Intent
+import java.time.LocalDate
+import androidx.recyclerview.widget.ConcatAdapter
+import kotlinx.coroutines.flow.combine
 import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import androidx.recyclerview.widget.ItemTouchHelper
@@ -44,7 +47,13 @@ class MainActivity : AppCompatActivity() {
             }
         )
         binding.recyclerTasks.layoutManager = LinearLayoutManager(this)
-        binding.recyclerTasks.adapter = adapter
+        val header = MonthAdapter(model::choose)
+        binding.recyclerTasks.adapter = ConcatAdapter(header, adapter)
+        binding.recyclerTasks.itemAnimator = null
+        binding.today.setOnClickListener {
+            model.choose(LocalDate.now())
+            binding.recyclerTasks.scrollToPosition(0)
+        }
         attachSwipe()
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
@@ -61,12 +70,17 @@ class MainActivity : AppCompatActivity() {
         // сюда сам прилетает новый список — и мы показываем его.
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                model.tasks.collect { tasks -> adapter.submitList(tasks) }
+                combine(model.tasks, model.marks) { (day, rows), marks ->
+                    MonthPage(LocalDate.parse(day), rows, marks)
+                }.collect { page ->
+                    header.show(page)
+                    adapter.submitList(page.rows)
+                }
             }
         }
 
         binding.fabAdd.setOnClickListener {
-            startActivity(Intent(this, AddEditTaskActivity::class.java))
+            startActivity(Intent(this, AddEditTaskActivity::class.java).putExtra("date", model.day.value))
         }
 
         if (BuildConfig.DEBUG) {

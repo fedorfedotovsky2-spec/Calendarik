@@ -9,7 +9,8 @@ class TaskRepository(context: Context) {
     private val db = AppDatabase.getInstance(context)
     private val dao = db.taskDao()
 
-    val tasks = dao.getAllTasks()
+    fun forDay(date: String) = dao.getTasksByDate(date)
+    fun marks(month: String) = dao.getDatesWithTasks("$month-%")
     fun task(id: Int) = dao.observe(id)
     suspend fun add(task: Task) { dao.insert(task) }
     suspend fun update(task: Task) { dao.update(task) }
