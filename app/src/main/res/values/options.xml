@@ -1,0 +1,13 @@
+<resources>
+    <string name="options">Настройки</string>
+    <string name="night_mode">Тёмная тема</string>
+    <string name="sort_title">Порядок задач</string>
+    <string name="chronological">По дате и времени</string>
+    <string name="alphabet">По алфавиту</string>
+    <string name="pending">Сначала невыполненные</string>
+    <string name="apply">Применить</string>
+    <string name="all_day">Весь день</string>
+    <string name="done_label">Выполнение задачи «%1$s»</string>
+    <string name="search_task">Поиск по названию</string>
+    <string name="no_matches">Совпадений нет. Измените запрос.</string>
+</resources>

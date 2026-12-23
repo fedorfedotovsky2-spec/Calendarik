@@ -1,19 +1,22 @@
 package ru.university.taskcalendar
 
 import android.app.Application
+import android.content.Context
+import androidx.core.content.edit
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.viewModelScope
 import java.time.LocalDate
 import java.time.YearMonth
-import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.flow.distinctUntilChanged
-import kotlinx.coroutines.flow.flatMapLatest
-import kotlinx.coroutines.flow.map
-import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 
@@ -36,6 +39,23 @@ class TaskViewModel(app: Application, private val saved: SavedStateHandle) : And
         .distinctUntilChanged()
         .flatMapLatest { month -> repo.marks(month.toString()).map { it.toSet() } }
         .stateIn(viewModelScope, sharing, emptySet())
+    private val prefs = app.getSharedPreferences("calendar", Context.MODE_PRIVATE)
+    val query = saved.getStateFlow("query", "")
+    val order = MutableStateFlow(SortMode.values().firstOrNull {
+        it.name == prefs.getString("order", null)
+    } ?: SortMode.BY_DATE)
+
+    fun search(text: String) { saved["query"] = text }
+
+    fun sort(mode: SortMode) {
+        prefs.edit { putString("order", mode.name) }
+        order.value = mode
+    }
+
+    val page = combine(tasks, marks, query, order) { (key, all), dates, text, mode ->
+        MonthPage(LocalDate.parse(key), visibleTasks(all, text, mode), dates, all.size)
+    }
+
     fun task(id: Int) = repo.task(id)
 
     private val state = MutableStateFlow(SaveState.IDLE)

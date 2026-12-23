@@ -61,6 +61,12 @@ class ReminderReceiver : BroadcastReceiver() {
 
 class RestoreRemindersReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
+        when (intent.action) {
+            Intent.ACTION_BOOT_COMPLETED, Intent.ACTION_MY_PACKAGE_REPLACED,
+            Intent.ACTION_TIME_CHANGED, Intent.ACTION_TIMEZONE_CHANGED,
+            android.app.AlarmManager.ACTION_SCHEDULE_EXACT_ALARM_PERMISSION_STATE_CHANGED -> Unit
+            else -> return
+        }
         readTasks(context) { repository ->
             val scheduler = ReminderScheduler(context)
             repository.allOnce().forEach { task ->

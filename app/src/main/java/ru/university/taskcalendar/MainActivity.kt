@@ -1,25 +1,28 @@
 package ru.university.taskcalendar
 
-import android.content.Intent
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.os.Build
-import androidx.activity.result.contract.ActivityResultContracts
-import java.time.LocalDate
-import androidx.recyclerview.widget.ConcatAdapter
-import kotlinx.coroutines.flow.combine
-import android.widget.Toast
-import androidx.recyclerview.widget.RecyclerView
-import androidx.recyclerview.widget.ItemTouchHelper
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import android.os.Bundle
-import androidx.activity.viewModels
+import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.widget.SearchView
+import androidx.core.content.edit
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.recyclerview.widget.ConcatAdapter
+import androidx.recyclerview.widget.ItemTouchHelper
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import java.time.LocalDate
 import kotlinx.coroutines.launch
 import ru.university.taskcalendar.databinding.ActivityMainBinding
 
@@ -38,7 +41,7 @@ class MainActivity : AppCompatActivity() {
         val prefs = getSharedPreferences("calendar", MODE_PRIVATE)
         val permission = Manifest.permission.POST_NOTIFICATIONS
         if (!prefs.getBoolean("asked", false) && checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED) {
-            prefs.edit().putBoolean("asked", true).apply()
+            prefs.edit { putBoolean("asked", true) }
             notificationAccess.launch(permission)
         }
     }
@@ -73,6 +76,11 @@ class MainActivity : AppCompatActivity() {
             binding.recyclerTasks.scrollToPosition(0)
         }
         attachSwipe()
+        setupSearch(header)
+        binding.options.setOnClickListener {
+            binding.search.clearFocus()
+            CalendarOptions().show(supportFragmentManager, "options")
+        }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
                 model.saveState.collect {
@@ -88,9 +96,7 @@ class MainActivity : AppCompatActivity() {
         // сюда сам прилетает новый список — и мы показываем его.
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) {
-                combine(model.tasks, model.marks) { (day, rows), marks ->
-                    MonthPage(LocalDate.parse(day), rows, marks)
-                }.collect { page ->
+                model.page.collect { page ->
                     header.show(page)
                     adapter.submitList(page.rows)
                 }
@@ -106,6 +112,26 @@ class MainActivity : AppCompatActivity() {
                 model.insertExamples()
                 true
             }
+        }
+    }
+
+    private fun setupSearch(header: MonthAdapter) {
+        binding.search.setQuery(model.query.value, false)
+        binding.search.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
+            override fun onQueryTextSubmit(query: String?): Boolean {
+                binding.search.clearFocus()
+                return true
+            }
+            override fun onQueryTextChange(text: String?): Boolean {
+                model.search(text.orEmpty())
+                binding.recyclerTasks.scrollToPosition(0)
+                return true
+            }
+        })
+        ViewCompat.setOnApplyWindowInsetsListener(binding.recyclerTasks) { list, insets ->
+            val hidden = insets.isVisible(WindowInsetsCompat.Type.ime())
+            list.post { header.collapseMonth(hidden) }
+            insets
         }
     }
 

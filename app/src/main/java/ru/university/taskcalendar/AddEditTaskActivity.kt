@@ -16,13 +16,13 @@ import androidx.fragment.app.DialogFragment
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
-import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.launch
-import ru.university.taskcalendar.databinding.ActivityAddTaskBinding
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
+import ru.university.taskcalendar.databinding.ActivityAddTaskBinding
 
 class AddEditTaskActivity : AppCompatActivity() {
     private val model by viewModels<TaskViewModel>()

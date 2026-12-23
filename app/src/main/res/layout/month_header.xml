@@ -2,7 +2,7 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent" android:layout_height="wrap_content"
     android:orientation="vertical" android:paddingHorizontal="18dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="58dp" android:gravity="center_vertical">
+    <LinearLayout android:id="@+id/monthControls" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="58dp" android:gravity="center_vertical">
         <TextView android:id="@+id/monthLabel"
             android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
             android:textSize="26sp" android:textColor="@color/ink"

@@ -10,9 +10,9 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import java.time.LocalDate
 import kotlinx.coroutines.launch
 import ru.university.taskcalendar.databinding.ActivityTaskDetailsBinding
-import java.time.LocalDate
 
 class TaskDetailsActivity : AppCompatActivity() {
     private val model by viewModels<TaskViewModel>()

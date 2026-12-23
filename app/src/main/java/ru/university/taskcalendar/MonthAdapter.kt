@@ -11,13 +11,13 @@ import android.widget.GridLayout
 import androidx.appcompat.widget.AppCompatTextView
 import androidx.core.view.isVisible
 import androidx.recyclerview.widget.RecyclerView
-import ru.university.taskcalendar.databinding.MonthHeaderBinding
 import java.time.LocalDate
 import java.time.YearMonth
 import java.time.format.DateTimeFormatter
 import java.util.Locale
+import ru.university.taskcalendar.databinding.MonthHeaderBinding
 
-data class MonthPage(val date: LocalDate, val rows: List<Task>, val marks: Set<String>)
+data class MonthPage(val date: LocalDate, val rows: List<Task>, val marks: Set<String>, val total: Int)
 
 private val russian = Locale.forLanguageTag("ru")
 private fun LocalDate.label(pattern: String) =
@@ -26,6 +26,13 @@ private fun LocalDate.label(pattern: String) =
 // Одна шапка и адаптер карточек прокручиваются вместе даже в альбомной ориентации.
 class MonthAdapter(private val choose: (LocalDate) -> Unit) : RecyclerView.Adapter<MonthAdapter.Holder>() {
     private var page: MonthPage? = null
+    private var compact = false
+
+    fun collapseMonth(hidden: Boolean) {
+        if (hidden == compact) return
+        compact = hidden
+        notifyItemChanged(0)
+    }
     class Holder(val ui: MonthHeaderBinding) : RecyclerView.ViewHolder(ui.root)
     override fun getItemCount() = 1
 
@@ -43,6 +50,8 @@ class MonthAdapter(private val choose: (LocalDate) -> Unit) : RecyclerView.Adapt
         val (date, rows, marks) = current
         with(holder.ui) {
             val context = root.context
+            monthControls.isVisible = !compact
+            monthGrid.isVisible = !compact
             monthLabel.text = date.label("LLLL yyyy")
             previous.setOnClickListener { choose(date.minusMonths(1)) }
             next.setOnClickListener { choose(date.plusMonths(1)) }
@@ -51,6 +60,8 @@ class MonthAdapter(private val choose: (LocalDate) -> Unit) : RecyclerView.Adapt
                 R.string.day_progress, rows.count { it.isDone }, rows.size
             )
             empty.isVisible = rows.isEmpty()
+            empty.setText(if (current.total == 0) R.string.free_day else R.string.no_matches)
+            if (compact) return
             val month = YearMonth.from(date)
             val offset = month.atDay(1).dayOfWeek.value - 1
             val weeks = (offset + month.lengthOfMonth() + 6) / 7
@@ -107,7 +118,7 @@ private class DayCell(context: Context) : AppCompatTextView(context) {
 
     fun bind(day: LocalDate, chosen: Boolean, current: Boolean, marked: Boolean, choose: (LocalDate) -> Unit) {
         visibility = VISIBLE
-        text = day.dayOfMonth.toString()
+        text = day.label("d")
         textSize = 16f
         isSelected = chosen
         today = current

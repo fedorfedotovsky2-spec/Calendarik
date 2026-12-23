@@ -32,7 +32,10 @@ class TaskAdapter(
         val b = holder.binding
 
         b.tvTitle.text = task.title
-        b.tvDate.text = if (task.time.isBlank()) task.date else "${task.date}  ${task.time}"
+        b.tvDate.text = if (task.time.isBlank()) {
+            b.root.context.getString(R.string.all_day)
+        } else task.time
+        b.cbDone.contentDescription = b.root.context.getString(R.string.done_label, task.title)
 
         // Зачёркиваем название выполненной задачи
         b.tvTitle.paintFlags = if (task.isDone) {

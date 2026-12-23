@@ -1,6 +1,5 @@
 <resources>
     <string name="app_name">Календарик</string>
-    <string name="screen_title">Мои задачи</string>
     <string name="add_task">Добавить задачу</string>
     <string name="open_details">Детали задачи «%1$s»</string>
 </resources>
