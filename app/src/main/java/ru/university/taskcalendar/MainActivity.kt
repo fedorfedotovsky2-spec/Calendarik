@@ -1,6 +1,10 @@
 package ru.university.taskcalendar
 
 import android.content.Intent
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.result.contract.ActivityResultContracts
 import java.time.LocalDate
 import androidx.recyclerview.widget.ConcatAdapter
 import kotlinx.coroutines.flow.combine
@@ -25,6 +29,19 @@ class MainActivity : AppCompatActivity() {
     private lateinit var adapter: TaskAdapter
 
     private val model by viewModels<TaskViewModel>()
+    private val notificationAccess = registerForActivityResult(ActivityResultContracts.RequestPermission()) { allowed ->
+        if (!allowed) Toast.makeText(this, R.string.notice_off, Toast.LENGTH_LONG).show()
+    }
+
+    private fun askForNotifications() {
+        if (Build.VERSION.SDK_INT < 33) return
+        val prefs = getSharedPreferences("calendar", MODE_PRIVATE)
+        val permission = Manifest.permission.POST_NOTIFICATIONS
+        if (!prefs.getBoolean("asked", false) && checkSelfPermission(permission) != PackageManager.PERMISSION_GRANTED) {
+            prefs.edit().putBoolean("asked", true).apply()
+            notificationAccess.launch(permission)
+        }
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,6 +49,7 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
         binding.root.applySystemBarsPadding()
+        if (savedInstanceState == null) askForNotifications()
 
         adapter = TaskAdapter(
             onTaskClick = { task ->

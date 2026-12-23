@@ -1,0 +1,7 @@
+<resources>
+    <string name="reminder_channel_name">Сроки задач</string>
+    <string name="reminder_channel_description">Уведомления о задачах, для которых выбрано время</string>
+    <string name="reminder_at">Задача на %1$s</string>
+    <string name="reminder_with_note">%1$s · %2$s</string>
+    <string name="notice_off">Чтобы получать напоминания, разрешите уведомления в настройках Android.</string>
+</resources>
