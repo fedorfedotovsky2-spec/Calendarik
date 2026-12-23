@@ -24,6 +24,7 @@ class TaskViewModel(app: Application) : AndroidViewModel(app) {
     fun addTask(task: Task) = save { repo.add(task) }
     fun updateTask(task: Task) = save { repo.update(task) }
     fun deleteTask(task: Task) = save { repo.delete(task) }
+    fun removeFromList(task: Task) = save(close = false) { repo.delete(task) }
     fun setDone(id: Int, done: Boolean) = save(close = false) { repo.setDone(id, done) }
     fun insertExamples() = save(close = false) { repo.insertExamples() }
 

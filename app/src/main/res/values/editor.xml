@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="editor_new">Новая задача</string>
+    <string name="editor_edit">Изменить задачу</string>
+    <string name="editor_back">Назад</string>
+    <string name="editor_title">Название</string>
+    <string name="editor_description">Описание</string>
+    <string name="editor_date">Дата</string>
+    <string name="editor_time">Время</string>
+    <string name="editor_time_none">Без времени</string>
+    <string name="editor_time_clear">Убрать время</string>
+    <string name="editor_done">Выполнена</string>
+    <string name="editor_save">Сохранить</string>
+    <string name="editor_title_error">Введите название задачи</string>
+    <string name="editor_save_error">Не удалось сохранить изменения. Попробуйте ещё раз.</string>
+    <string name="editor_missing">Задача больше недоступна</string>
+    <string name="details_heading">Детали задачи</string>
+    <string name="details_empty">Нет описания</string>
+    <string name="details_when">%1$s  ·  %2$s</string>
+    <string name="details_edit">Редактировать</string>
+    <string name="details_delete">Удалить</string>
+    <string name="details_confirm">Удалить задачу?</string>
+    <string name="details_message">«%1$s» исчезнет из календаря.</string>
+    <string name="details_cancel">Отмена</string>
+</resources>

@@ -15,6 +15,7 @@ import ru.university.taskcalendar.databinding.ItemTaskBinding
  */
 class TaskAdapter(
     private val onTaskClick: (Task) -> Unit,
+    private val onDetails: (Task) -> Unit,
     private val onDoneChanged: (Task, Boolean) -> Unit
 ) : ListAdapter<Task, TaskAdapter.TaskViewHolder>(DiffCallback) {
 
@@ -46,11 +47,10 @@ class TaskAdapter(
         b.cbDone.isChecked = task.isDone
         b.cbDone.setOnCheckedChangeListener { _, isChecked -> onDoneChanged(task, isChecked) }
 
+        b.btnInfo.contentDescription = b.root.context.getString(R.string.open_details, task.title)
+        b.btnInfo.setOnClickListener { onDetails(task) }
         b.root.setOnClickListener { onTaskClick(task) }
     }
-
-    /** Нужна, чтобы экран мог узнать задачу по позиции (например, при свайпе). */
-    fun getTaskAt(position: Int): Task = getItem(position)
 
     /** Помогает списку понять, что именно изменилось, и обновить только нужные карточки. */
     object DiffCallback : DiffUtil.ItemCallback<Task>() {

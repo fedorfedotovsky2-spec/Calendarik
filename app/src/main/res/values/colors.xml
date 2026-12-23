@@ -1,5 +1,10 @@
-<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
+    <color name="clay">#B73E22</color>
+    <color name="on_clay">#FFFFFF</color>
+    <color name="claySoft">#FFE0D5</color>
+    <color name="ink">#192939</color>
+    <color name="subtle">#586271</color>
+    <color name="paper">#FFFFFF</color>
+    <color name="page">#F8F6F1</color>
+    <color name="line">#E5E2DC</color>
 </resources>

@@ -1,0 +1,10 @@
+<resources>
+    <color name="clay">#FFA88D</color>
+    <color name="on_clay">#4C1607</color>
+    <color name="claySoft">#64311F</color>
+    <color name="ink">#F4EFE9</color>
+    <color name="subtle">#C3C7D1</color>
+    <color name="paper">#202932</color>
+    <color name="page">#131C25</color>
+    <color name="line">#384553</color>
+</resources>

@@ -11,7 +11,7 @@ import androidx.core.view.WindowInsetsCompat
 fun View.applySystemBarsPadding() {
     ViewCompat.setOnApplyWindowInsetsListener(this) { v, insets ->
         val bars = insets.getInsets(
-            WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout() or WindowInsetsCompat.Type.ime()
         )
         v.setPadding(bars.left, bars.top, bars.right, bars.bottom)
         insets
