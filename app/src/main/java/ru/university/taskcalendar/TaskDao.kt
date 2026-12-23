@@ -14,7 +14,11 @@ import kotlinx.coroutines.flow.Flow
 @Dao
 interface TaskDao {
 
-    // ---------- Основные операции (нужны прямо сейчас) ----------
+    @Query("SELECT * FROM tasks WHERE id = :id")
+    fun observe(id: Int): Flow<Task?>
+
+    @Query("UPDATE tasks SET isDone = :done WHERE id = :id")
+    suspend fun setDone(id: Int, done: Boolean)
 
     /** Добавить задачу. Возвращает id, который присвоила база. */
     @Insert
@@ -47,12 +51,4 @@ interface TaskDao {
     /** Дни месяца, в которых есть задачи. monthPrefix выглядит как "2026-10-%". */
     @Query("SELECT DISTINCT date FROM tasks WHERE date LIKE :monthPrefix")
     fun getDatesWithTasks(monthPrefix: String): Flow<List<String>>
-
-    /** Для списка: если date = "" — берём все дни, иначе только указанный. Сортировка по дате и времени. */
-    @Query("SELECT * FROM tasks WHERE (:date = '' OR date = :date) ORDER BY date ASC, time ASC")
-    fun filterSortedByDate(date: String): Flow<List<Task>>
-
-    /** То же, но невыполненные сверху. */
-    @Query("SELECT * FROM tasks WHERE (:date = '' OR date = :date) ORDER BY isDone ASC, date ASC, time ASC")
-    fun filterUndoneFirst(date: String): Flow<List<Task>>
 }
